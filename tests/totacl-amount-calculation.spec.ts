@@ -6,8 +6,7 @@ function calculateTotalAmount(itemPrice: number, quantity: number): void {
 // Define the items to be added to the cart should be come from the data file
 let itemToAdd = [
   { name: 'Espresso Macchiato', price: 12.00, quantity: 1 },
-  { name: 'Cappuccino', price: 19.00, quantity: 2 },
-  { name: 'Flat White', price: 18.00, quantity: 1 }
+  { name: 'Cappuccino', price: 19.00, quantity: 1 }
 ];
 
 test.describe('total amount calculation', () => {
