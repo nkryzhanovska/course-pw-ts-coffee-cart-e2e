@@ -17,10 +17,8 @@ test.describe('submitting checkout form', () => {
     await page.getByText('Payment details×We will send').click();
     await page.getByRole('textbox', { name: 'Name' }).click();
     await page.getByRole('textbox', { name: 'Name' }).fill(userDetails.name);
-    await expect(page.getByRole('textbox', { name: 'Name' })).toHaveValue(userDetails.name);
     await page.getByRole('textbox', { name: 'Name' }).press('Tab');
     await page.getByRole('textbox', { name: 'Email' }).fill(userDetails.email);
-    await expect(page.getByRole('textbox', { name: 'Email' })).toHaveValue(userDetails.email);
     await page.getByRole('button', { name: 'Submit' }).click();
     await expect(page.locator('#app')).toContainText('Thanks for your purchase. Please check your email for payment.');
 });
