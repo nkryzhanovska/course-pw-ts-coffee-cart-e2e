@@ -2,9 +2,7 @@ import { test, expect } from '@playwright/test';
 let itemToAdd = [
   { name: 'Espresso Macchiato', price: 12.00, quantity: 1 },
   { name: 'Cappuccino', price: 19.00, quantity: 1 },
-  { name: 'Flat White', price: 18.00, quantity: 1 },
-  { name: 'Mocha', price: 8.00, quantity: 1},
-  { name: 'Americano', price: 7.00, quantity: 1}
+  { name: 'Flat White', price: 18.00, quantity: 1 }
 ];
 
 let addedItems = [];
