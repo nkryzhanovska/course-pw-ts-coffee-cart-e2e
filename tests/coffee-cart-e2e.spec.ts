@@ -13,8 +13,6 @@ let itemToAdd = [
   { name: 'Espresso', price: 10.00, quantity: 1 }
 ];
 
-let addedItems = [];
-
 let userDetails = {
   name: 'name',
   email: 'name@name.com'
