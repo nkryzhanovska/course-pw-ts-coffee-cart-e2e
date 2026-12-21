@@ -29,16 +29,16 @@ test.describe('testing the coffee cart features', () => {
   });
 
   test('adding item to the cart and checking the cart contents', async ({ page }) => {
-    await page.locator(`[aria-label="${itemToAdd[0].name}"]`).click();
-    await page.locator(`[aria-label="Cart page"]`).click();
+    await page.locator(`li:has(h4:text-is("${itemToAdd[0].name}")) .cup-body`).click();
+    await page.locator(`[href="/cart"]`).click();
     await expect(page.locator('#app')).toContainText(`${itemToAdd[0].name}`);
     await expect(page.locator('#app')).toContainText(`$${itemToAdd[0].price.toFixed(2)} x ${itemToAdd[0].quantity}`);
   });
 
   test('the checkout form fills with user details correctly', async ({ page }) => {
-      await page.locator(`[aria-label="${itemToAdd[1].name}"]`).click();
-      await page.locator(`[aria-label="Proceed to checkout"]`).click();
-      await expect(page.locator('[aria-label="Payment form"]')).toBeVisible();
+      await page.locator(`li:has(h4:text-is("${itemToAdd[1].name}")) .cup-body`).click();
+      await page.locator(`[class="pay"]`).click();
+      await expect(page.locator('h1')).toContainText(`Payment details`);
       await page.locator(`[id=name]`).fill(userDetails.name);
       await expect(page.locator('[id=name]')).toHaveValue(userDetails.name);
       await page.locator(`[id=email]`).fill(userDetails.email);
@@ -46,9 +46,9 @@ test.describe('testing the coffee cart features', () => {
    });
 
   test('the checkout form submits with filled user details', async ({ page }) => {
-    await page.locator(`[aria-label="${itemToAdd[2].name}"]`).click();
-    await page.locator(`[aria-label="Proceed to checkout"]`).click();
-    await expect(page.locator('[aria-label="Payment form"]')).toBeVisible();
+    await page.locator(`li:has(h4:text-is("${itemToAdd[1].name}")) .cup-body`).click();
+    await page.locator(`[class="pay"]`).click();
+    await expect(page.locator('h1')).toContainText(`Payment details`);
     await page.locator(`[id=name]`).fill(userDetails.name);
     await page.locator(`[id=email]`).fill(userDetails.email);
     await page.locator(`[id=submit-payment]`).click();
@@ -60,28 +60,30 @@ test.describe('testing the coffee cart features', () => {
     totalAmount = 0;
     for (let i = 1; i >= 0; i--) {
        const item = itemToAdd[i];
-       await page.locator(`[aria-label="${item.name}"]`).click();
+       await page.locator(`li:has(h4:text-is("${item.name}")) .cup-body`).click();
         calculateTotalAmount(item.price, item.quantity);
       }
-    await expect(page.locator('[aria-label="Proceed to checkout"]')).toContainText(`Total: $${totalAmount.toFixed(2)}`); 
+    await expect(page.locator(`[class="pay"]`)).toContainText(`Total: $${totalAmount.toFixed(2)}`); 
   });
 
   test('checking the cart contents the bonus drink', async ({ page }) => {
     for (let i = 2; i >= 0; i--) {
       const item = itemToAdd[i];
-      await page.locator(`[aria-label="${item.name}"]`).click();
+      await page.locator(`li:has(h4:text-is("${item.name}")) .cup-body`).click();
     }
     await expect(page.locator('[class="promo"]')).toContainText("It's your lucky day! Get an extra cup of Mocha for $4.");
     await page.locator(`button.yes`).click();
-    await page.locator(`[aria-label="Cart page"]`).click();
+    await page.locator(`[href="/cart"]`).click();
     await expect(page.locator('#app')).toContainText(`(Discounted) Mocha`);
   });
 
   test('checking the quantity is changed in the cart', async ({ page }) => {
-    await page.locator(`[aria-label="${itemToAdd[4].name}"]`).click();
-    await page.locator(`[aria-label="Cart page"]`).click();
+    await page.locator(`li:has(h4:text-is("${itemToAdd[4].name}")) .cup-body`).click();
+    await page.locator(`[href="/cart"]`).click();
     await expect(page.locator('#app')).toContainText(`$${itemToAdd[4].price.toFixed(2)} x 1`);
-    await page.locator(`#app div:text-is("${itemToAdd[4].name}") + div [aria-label="Add one ${itemToAdd[4].name}"]`).click();
+    await page
+  .locator(`li:has(> div:text-is("${itemToAdd[4].name}")) .unit-controller button:text-is("+")`)
+  .click();
     await expect(page.locator('#app'))
           .toContainText(`${itemToAdd[4].price.toFixed(2)} x 2`);
   });
