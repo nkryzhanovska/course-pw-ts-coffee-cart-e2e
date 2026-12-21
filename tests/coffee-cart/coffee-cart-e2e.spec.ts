@@ -24,8 +24,8 @@ function calculateTotalAmount(itemPrice: number, quantity: number): void {
 }
 
 test.describe('testing the coffee cart features', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('https://coffee-cart.app/');
+  test.beforeEach(async ({ page, baseURL }) => {
+    await page.goto(`${baseURL}/`);
   });
 
   test('adding item to the cart and checking the cart contents', async ({ page }) => {

@@ -26,7 +26,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'http://104.168.59.50/articles',
+    //baseURL: 'https://coffee-cart.app',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
@@ -35,9 +35,31 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      name: 'coffee-cart',
+      testDir: './tests/coffee-cart',
+      use: {
+        baseURL: 'https://coffee-cart.app',
+        testIdAttribute: 'data-test',
+        ...devices['Desktop Chrome'],
+      },
     },
+    {
+      name: 'aria-practice',
+      testDir: './tests/aria-practice',
+      use: {
+        baseURL: 'https://coffee-cart.app',
+        ...devices['Desktop Chrome'],
+      },
+
+    },
+    {
+      name: 'qa-dojo',
+      testDir: './tests/qa-dojo',
+      use: {
+        baseURL: 'https://qadojo.fyi/articles',
+        ...devices['Desktop Chrome'],
+      },
+    }
 
     // {
     //   name: 'firefox',
