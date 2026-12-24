@@ -1,33 +1,29 @@
 import {test, expect} from '@playwright/test'
 
-const tableHeader = ['name', 'status', 'duration'] as const;
-type DirectionKey = 'none' | 'ascending' | 'descending';
-
-
 test.describe('Sorting', ()=> {
     test.beforeEach(async ({ page, baseURL }) => {
     await page.goto(`${baseURL}/`);
     });
 
     test('is default sorting is name and ascending', async({page}) =>{
-      await expect(page.locator('//table[@data-testid="interactions-table"]//th[@aria-sort="ascending"]//button[@data-testid="interactions-sort-name"]')).
-      toBeTruthy();
+      await expect(page.locator('//table[@data-testid="interactions-table"]//th[2]')).
+      toHaveAttribute('aria-sort', 'ascending');
     });
 
     test('table sorting by columns', async({page}) =>{
         await page.locator('//table[@data-testid="interactions-table"]//button[@data-testid="interactions-sort-status"]').click();
-        await expect(page.locator('//table[@data-testid="interactions-table"]//th[@aria-sort="ascending"]//button[@data-testid="interactions-sort-status"]')).
-        toBeTruthy();
+        await expect(page.locator('//table[@data-testid="interactions-table"]//th[3]')).
+        toHaveAttribute('aria-sort', 'ascending');
 
         await page.locator('//table[@data-testid="interactions-table"]//button[@data-testid="interactions-sort-duration"]').click();
-        await expect(page.locator('//table[@data-testid="interactions-table"]//th[@aria-sort="ascending"]//button[@data-testid="interactions-sort-duration"]')).
-        toBeTruthy();
+        await expect(page.locator('//table[@data-testid="interactions-table"]//th[4]')).
+        toHaveAttribute('aria-sort', 'ascending');
     });
 
     test('table ascending and descending sorting way by duration', async({page}) =>{
         await page.locator('//table[@data-testid="interactions-table"]//button[@data-testid="interactions-sort-duration"]').click();
-        await expect(page.locator('//table[@data-testid="interactions-table"]//th[@aria-sort="ascending"]//button[@data-testid="interactions-sort-duration"]')).
-        toBeTruthy();
+        await expect(page.locator('//table[@data-testid="interactions-table"]//th[4]')).
+        toHaveAttribute('aria-sort', 'ascending');
 
         await expect(page.locator('//table[@data-testid="interactions-table"]//tbody//tr[1]')).
         toHaveAttribute('data-testid', 'interactions-table-row-4');
@@ -39,8 +35,8 @@ test.describe('Sorting', ()=> {
         toHaveAttribute('data-testid', 'interactions-table-row-2');
 
         await page.locator('//table[@data-testid="interactions-table"]//button[@data-testid="interactions-sort-duration"]').click();
-        await expect(page.locator('//table[@data-testid="interactions-table"]//th[@aria-sort="descending"]//button[@data-testid="interactions-sort-duration"]')).
-        toBeTruthy();
+        await expect(page.locator('//table[@data-testid="interactions-table"]//th[4]')).
+        toHaveAttribute('aria-sort', 'descending');
 
         await expect(page.locator('//table[@data-testid="interactions-table"]//tbody//tr[1]')).
         toHaveAttribute('data-testid', 'interactions-table-row-2');
