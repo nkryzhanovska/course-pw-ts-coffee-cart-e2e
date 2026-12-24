@@ -59,7 +59,16 @@ export default defineConfig({
         baseURL: 'https://qadojo.fyi/articles',
         ...devices['Desktop Chrome'],
       },
+    },
+    {
+      name: 'xpath-practice',
+      testDir: './tests/xpath-practice',
+      use: {
+        baseURL: 'https://qadojo.fyi/laboratory/interactions',
+        ...devices['Desktop Chrome'],
+      },
     }
+
 
     // {
     //   name: 'firefox',
