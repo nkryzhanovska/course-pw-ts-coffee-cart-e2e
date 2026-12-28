@@ -67,8 +67,16 @@ export default defineConfig({
         baseURL: 'https://qadojo.fyi/laboratory/interactions',
         ...devices['Desktop Chrome'],
       },
+    },
+    {
+      name: 'variable-practice',
+      testDir: './tests/variables-practice',
+      use: {
+        baseURL: 'https://coffee-cart.app',
+        testIdAttribute: 'data-test',
+        ...devices['Desktop Chrome'],
+      },
     }
-
 
     // {
     //   name: 'firefox',
